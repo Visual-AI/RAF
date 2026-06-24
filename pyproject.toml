@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genesis-omniverse-bridge"
+version = "0.1.0"
+description = "A clean Genesis simulation to Omniverse RTX rendering bridge with 3D Gaussian Splat support."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "Pillow",
+  "imageio",
+  "PyYAML",
+  "plyfile",
+  "scipy",
+  "scikit-image",
+  "trimesh",
+]
+
+[project.scripts]
+genesis-omni-bridge = "genesis_omniverse_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,149 @@
+run:
+  backend: gpu
+  precision: "32"
+  seed: 0
+  logging_level: WARNING
+  performance_mode: true
+
+output:
+  demo_id: cloth_statue_3dgs
+  dir: ../outputs/cloth_statue_3dgs
+  genesis_video: genesis_native.mp4
+  overwrite: true
+
+video:
+  fps: 60
+  progress_interval: 20
+
+simulation:
+  dt: 0.008
+  substeps: 1
+  frames: 300
+  steps_per_frame: 2
+  gravity: [0.0, 0.0, -9.81]
+  n_envs: 1
+  show_viewer: false
+  show_fps: false
+
+ipc_options:
+  contact_enable: true
+  contact_d_hat: 0.0015
+  contact_friction_enable: true
+  contact_resistance: 50000000.0
+  contact_eps_velocity: 0.01
+  n_linesearch_iterations: 8
+  linesearch_report_energy: false
+  newton_tolerance: 0.05
+  newton_translation_tolerance: 0.1
+  newton_semi_implicit_enable: false
+  linear_system_tolerance: 0.001
+  collision_detection_method: linear_bvh
+  enable_rigid_ground_contact: true
+  enable_rigid_rigid_contact: false
+  two_way_coupling: true
+
+camera:
+  res: [960, 720]
+  pos: [0.0, -6.9, 2.65]
+  lookat: [0.0, 0.0, 1.65]
+  fov: 40.0
+  gui: false
+  viewer_max_fps: 120
+  orbit:
+    enabled: true
+    start_degrees: -2.0
+    end_degrees: 2.0
+
+visualization:
+  rendered_envs_idx: [0]
+
+world:
+  plane:
+    enabled: true
+    surface_color: [0.46, 0.47, 0.48, 1.0]
+    material:
+      needs_coup: false
+      coup_friction: 0.0
+      coup_restitution: 0.0
+
+proxy:
+  collision_mesh_file: ../assets/cloth_statue/family_mesh_standard2_voxel_solid_world_pitch0.030_full.obj
+  extra_collision_mesh_files:
+    - ../assets/cloth_statue/family_statue_splat_alpha008_voxel_closed_p0.025_c2_d1.obj
+  visual_mesh_file: ../assets/cloth_statue/family_mesh_standard2_source_mesh_collision_decimated_30000.obj
+  show_collision_proxy_in_genesis: false
+  show_extra_collision_proxy_in_genesis: false
+  show_visual_proxy_in_genesis: true
+  surface_color: [0.72, 0.72, 0.70, 1.0]
+  extra_collision_surface_color: [0.88, 0.78, 0.18, 0.55]
+  material:
+    needs_coup: true
+    coup_type: ipc_only
+    rho: 1000.0
+    coup_friction: 0.35
+    coup_restitution: 0.0
+    contact_resistance: 50000000.0
+
+cloth:
+  grid_resolution: 36
+  unit_size: 1.0
+  generated_mesh_path: ../assets/cloth_statue/generated/square_cloth_grid_36.obj
+  scale: 3.15
+  pos: [0.02, -0.78, 3.55]
+  euler: [0.0, 0.0, 3.0]
+  surface_color: [0.06, 0.14, 0.68, 1.0]
+  render_color: [0.055, 0.12, 0.62]
+  render_material: cloth
+  texture_path: ../assets/cloth_statue/textures/fabric_pattern_07_col_1_4k.jpg
+  material:
+    E: 60000.0
+    nu: 0.49
+    rho: 200.0
+    thickness: 0.0015
+    bending_stiffness: 18.0
+    friction_mu: 0.32
+    contact_resistance: 50000000.0
+
+gaussian:
+  enabled: true
+  ply_path: ../assets/cloth_statue/family_standard.ply
+  max_gaussians: 0
+  scale_gain: 1.0
+  opacity_gain: 0.92
+  radiance_gain: 0.78
+  casts_shadows: true
+
+render_scene:
+  counter:
+    enabled: false
+  back_wall:
+    enabled: false
+  plate:
+    enabled: false
+
+render_settings:
+  width: 960
+  height: 720
+  path_tracing: false
+  spp: 256
+  max_bounces: 8
+  settle_frames: 96
+  frame_settle_frames: 64
+  denoiser: true
+  temporal_denoiser: false
+  adaptive_sampling: false
+  dome_intensity: 120.0
+  dome_color: [0.82, 0.84, 0.86]
+  key_intensity: 1200.0
+  key_width: 3.0
+  key_height: 2.0
+  key_pos: [1.6, -3.0, 4.0]
+  rim_intensity: 500.0
+  rim_width: 1.8
+  rim_height: 0.6
+  rim_pos: [-2.0, -2.6, 2.2]
+
+validation:
+  min_mean_drop: 0.20
+  max_upward_mean_z_step: 0.05
+  max_vertex_speed: 80.0

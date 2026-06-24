@@ -1,0 +1,220 @@
+run:
+  backend: gpu
+  precision: "32"
+  seed: 0
+  logging_level: WARNING
+  performance_mode: true
+
+output:
+  demo_id: donut_chocolate
+  dir: ../outputs/donut_chocolate
+  genesis_video: genesis_native.mp4
+  overwrite: true
+
+video:
+  fps: 60
+  render_fps: 20
+  record_stride: 2
+  track_stride: 2
+
+simulation:
+  dt: 0.002
+  substeps: 320
+  steps: 840
+  gravity: [0.0, 0.0, -9.81]
+  n_envs: 0
+  show_viewer: false
+  show_fps: false
+
+rigid_options:
+  enable_joint_limit: true
+  enable_collision: true
+
+mpm_options:
+  lower_bound: [-3.0, -3.0, -1.0]
+  upper_bound: [3.0, 3.0, 5.5]
+  grid_density: 48
+  particle_size: 0.018
+  enable_cpic: true
+
+sph_options:
+  particle_size: 0.0055
+  lower_bound: [-1.5, -1.5, -0.2]
+  upper_bound: [1.5, 1.5, 2.0]
+  pressure_solver: DFSPH
+  max_divergence_solver_iterations: 140
+  max_density_solver_iterations: 140
+
+camera:
+  res: [640, 480]
+  pos: [-0.03, 1.08, 0.54]
+  lookat: [0.055, -0.02, 0.205]
+  fov: 32.0
+  gui: false
+  viewer_max_fps: 120
+  orbit:
+    enabled: true
+    degrees: 6.0
+    height_degrees: 0.0
+    start_degrees: -3.0
+    end_degrees: 3.0
+
+visualization:
+  visualize_mpm_boundary: false
+  rendered_envs_idx: [0]
+  n_support_neighbors: 20
+
+world:
+  rigid_material:
+    needs_coup: true
+    coup_friction: 0.2
+  plane:
+    enabled: true
+  plate:
+    enabled: true
+    render_as_tracks: true
+    radius: 0.72
+    base_segments: 64
+    base_height: 0.036
+    base_z: 0.018
+    base_color: [0.92, 0.88, 0.80, 1.0]
+    rim:
+      enabled: true
+      segments: 32
+      radius: 0.72
+      width: 0.035
+      height: 0.060
+      z: 0.062
+      arc_scale: 1.08
+      color: [0.90, 0.84, 0.74, 1.0]
+
+donuts:
+  common:
+    scale: 1.0
+    euler: [0.0, 0.0, 0.0]
+  material:
+    constitutive: elastoplastic
+    E: 2000000.0
+    nu: 0.28
+    rho: 1200.0
+    sampler: pbs
+    use_von_mises: false
+    von_mises_yield_stress: 85000.0
+    yield_lower: 0.006
+    yield_higher: 0.002
+    elastic_model: corotation
+  black:
+    mesh_path: ../assets/donuts/donut_black.glb
+    fixed: false
+    hold_until_release: true
+    release_frame: 82
+    pos: [0.18, 0.01, 0.70]
+    velocity: [-0.055, 0.0, -0.01]
+    angular_velocity: [0.0, -0.85, 0.0]
+    flip_uv_v: true
+  pink:
+    mesh_path: ../assets/donuts/donut_pink.glb
+    fixed: false
+    pos: [-0.04, -0.015, 0.44]
+    velocity: [0.0, 0.0, -0.03]
+    angular_velocity: [0.0, 0.0, 0.0]
+    flip_uv_v: true
+
+emitter:
+  max_particles: 120000
+  surface_vis_mode: recon
+  surface_color: [0.20, 0.075, 0.025, 1.0]
+  material:
+    solver: mpm
+    rho: 1050.0
+    E: 200000.0
+    nu: 0.2
+    mu: 115.0
+    viscous: true
+    sampler: regular
+  schedule:
+    start_frame: 295
+    end_frame: 650
+    stride: 1
+  motion:
+    axis: [-0.145, -0.068]
+    path_delta: [0.042, 0.014]
+    path_start_frame: 295
+    path_end_frame: 650
+    orbit_radius: 0.0
+    height: 0.64
+    angular_velocity: 0.0
+    shake_x: 0.032
+    shake_y: 0.011
+    shake_hz: 3.2
+  emit:
+    direction: [0.0, 0.0, -1.0]
+    speed: 0.34
+    droplet_shape: rectangle
+    droplet_size: [0.052, 0.018]
+    droplet_length: null
+    particle_sample_size: 0.006
+  surface_reconstruction:
+    material: chocolate
+    max_points: 120000
+    radius: 0.024
+    spacing: 0.005
+    smooth_sigma: 2.1
+    level_fraction: 0.05
+    lower_bound: [-0.42, -0.36, -0.05]
+    upper_bound: [0.46, 0.32, 0.84]
+
+background_3dgs:
+  enabled: false
+
+donut_3dgs_render:
+  enabled: true
+  black_ply: ../assets/donuts/donut_black_genesis_zero_euler_omniverse_sh3_3dgs.ply
+  pink_ply: ../assets/donuts/donut_pink_genesis_zero_euler_omniverse_sh3_3dgs.ply
+  axis_rotation: x_plus_90
+  neighbors: 6
+  max_gaussians: 0
+  scale_gain: 1.0
+  opacity_gain: 1.0
+  radiance_gain: 1.0
+  casts_shadows: true
+
+render_scene:
+  counter:
+    enabled: true
+    pos: [0.0, 0.0, -0.055]
+    size: [2.2, 2.2, 0.11]
+    color: [0.48, 0.34, 0.22]
+  back_wall:
+    enabled: true
+    pos: [0.0, -1.08, 0.58]
+    size: [2.4, 0.05, 1.16]
+    color: [0.62, 0.58, 0.52]
+  plate:
+    enabled: false
+
+render_settings:
+  width: 960
+  height: 720
+  spp: 512
+  path_tracing: true
+  max_bounces: 10
+  settle_frames: 140
+  frame_settle_frames: 512
+  denoiser: true
+  temporal_denoiser: false
+  adaptive_sampling: false
+  firefly_filter: true
+  firefly_max_intensity: 128.0
+  aa_op: 2
+  aa_filter_radius: 1.35
+  dome_intensity: 220.0
+  dome_color: [0.86, 0.88, 0.90]
+  key_intensity: 1800.0
+  key_width: 2.2
+  key_height: 2.2
+  key_pos: [1.15, 1.35, 1.8]
+  rim_intensity: 900.0
+  rim_width: 1.2
+  rim_height: 0.35
+  rim_pos: [-1.0, -1.4, 1.0]
